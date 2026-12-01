@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath,
   images: { unoptimized: true },
+  // Stops Next's build from handing an upgrade to an AI agent; upgrades come as pinned, tested PRs.
+  experimental: { agentUpgrade: false },
   webpack: (config) => {
     // WalletConnect (inside Reown AppKit) optionally requires these Node-only packages; they're never
     // reached in a browser build (Reown's Next.js guide lists the same externals).
